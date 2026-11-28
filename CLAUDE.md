@@ -467,7 +467,7 @@ Every other Claude step sees a fragment — a cluster, a headline list, a catego
 - **Output:** `reviews/YYYY-MM-DD-{am|pm}.json` with `date`, `run`, `model`, `stats`, `findings`. If the Claude call fails, stats are still written with `findings: null` and an `error` string.
 - **Where:** repo root, not `docs/`, so the site never serves it. **The repo is public, so these logs are publicly readable on GitHub.**
 
-**Intended use:** around 2026-10-20, tally findings by `check` across `reviews/` and decide which recurring problems become code rules or one-line prompt edits. Do not turn findings into rules from a single sighting, and do not give this step authority over the edition without that evidence.
+**Intended use:** about two weeks after this step first ships (roughly 28 editions), tally findings by `check` across `reviews/` and decide which recurring problems become code rules or one-line prompt edits. Do not turn findings into rules from a single sighting, and do not give this step authority over the edition without that evidence.
 
 ## Market Trend Line
 
