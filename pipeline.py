@@ -2299,7 +2299,9 @@ Check the edition for these problems:
 4. unsupported_significance — sentences claiming implications or importance that the reported facts do
    not establish.
 5. loaded_language — loaded or alarm language remaining in any headline, brief or summary.
-6. outlet_attribution — a named outlet cited in story text.
+6. outlet_attribution — a named outlet cited in a headline, brief or full summary. Each story's
+   "Source links" line is Balm's attribution list, shown to readers as links beneath the story; it is
+   expected and is never a finding.
 7. top_story_reason — a Top Story reason that restates the headline or overstates it.
 8. thin_tragedy — an individual tragedy included with only a thin policy rationale.
 9. other — anything else a reader would take for a mistake.
@@ -2360,7 +2362,7 @@ def render_edition_text(articles: list[dict], top_stories: list[dict],
             lines.append(f"Brief: {a.get('brief_summary', '')}")
             lines.append(f"Full: {a.get('full_summary', '')}")
             names = ", ".join(s["source"] for s in a.get("sources", []))
-            lines.append(f"Sources: {names or 'none'}")
+            lines.append(f"Source links (attribution list, not story text): {names or 'none'}")
             lines.append("")
     return "\n".join(lines)
 

@@ -140,6 +140,16 @@ class EditionReview(unittest.TestCase):
         self.assertEqual(stats["long_briefs"], {"story_0": 41})
         self.assertEqual(stats["single_story_categories"], ["DIFFICULT NEWS"])
 
+    def test_source_list_is_marked_as_not_story_text(self):
+        # Dry run 2026-11-28: a plain "Sources:" line was read as story text and
+        # produced 11 false outlet_attribution findings out of 12.
+        art = {"story_id": "story_0", "category": "ECONOMY", "headline": "H",
+               "brief_summary": "B", "full_summary": "F",
+               "sources": [{"source": "The Guardian"}]}
+        text = pipeline.render_edition_text([art], [], None, "2026-11-28", "am")
+        self.assertIn("Source links (attribution list, not story text): The Guardian", text)
+        self.assertIn("never a finding", pipeline.EDITION_REVIEW_PROMPT)
+
     def test_review_failure_never_raises(self):
         with mock.patch.object(pipeline, "review_edition", side_effect=RuntimeError("boom")):
             pipeline.run_edition_review([], [], None, "2026-10-07", "am", "key")
