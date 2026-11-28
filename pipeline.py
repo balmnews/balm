@@ -2065,7 +2065,14 @@ def classify_difficult_news(clusters: list[list[dict]], anthropic_key: str) -> l
         raw = response.content[0].text.strip()
         raw = re.sub(r"^```(?:json)?\s*", "", raw)
         raw = re.sub(r"\s*```$", "", raw).strip()
-        data = json.loads(raw)
+        # Parse the first JSON object and ignore anything after it. Since this
+        # step started seeing descriptions, the model has appended commentary
+        # after valid JSON ("Extra data" on the 2026-11-28 dry run), which
+        # json.loads rejects and which cost the run its pre-classification.
+        data, end = json.JSONDecoder().raw_decode(raw)
+        if raw[end:].strip():
+            print(f"  [WARN] Difficult news classification: ignored "
+                  f"{len(raw[end:].strip())} chars after the JSON", file=sys.stderr)
         flags = data.get("difficult", [])
         if len(flags) != len(clusters):
             print(f"  [WARN] Difficult news classification: got {len(flags)} flags "

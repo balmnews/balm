@@ -120,6 +120,16 @@ class TopStoriesSkipsCall(unittest.TestCase):
         self.assertNotIn("story_0 ", prompt)
 
 
+class DifficultNewsParsing(unittest.TestCase):
+    def test_text_after_json_is_ignored(self):
+        # Dry run 2026-11-28 failed with "Extra data" on exactly this shape.
+        clusters = [[_raw("BBC News", "u1")], [_raw("NPR News", "u2")]]
+        reply = '{"difficult": [false, true]}\nNote: cluster 2 describes a school explosion.'
+        with mock.patch.object(pipeline, "Anthropic") as client:
+            client.return_value.messages.create.return_value.content = [mock.Mock(text=reply)]
+            self.assertEqual(pipeline.classify_difficult_news(clusters, "key"), [False, True])
+
+
 class EditionReview(unittest.TestCase):
     def test_stats(self):
         articles = [
