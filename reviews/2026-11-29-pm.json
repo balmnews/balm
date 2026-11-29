@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-29",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 15,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 10,
+    "long_briefs": {
+      "story_0": 44,
+      "story_1": 55,
+      "story_4": 41,
+      "story_9": 50,
+      "story_11": 49
+    },
+    "single_story_categories": [
+      "NATURAL EVENTS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_5",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names the Financial Times as the source of the report in the story text itself, not only in the source links line."
+    },
+    {
+      "story_id": "story_8",
+      "check": "outlet_attribution",
+      "severity": "low",
+      "note": "The brief and full summary name Mastercard SpendingPulse as the data source, but Mastercard SpendingPulse is a data product rather than a news outlet, so this is borderline; however, the full summary also names 'Mastercard's chief economist' as a quoted source, which is an institutional attribution rather than an outlet attribution and is acceptable."
+    },
+    {
+      "story_id": "story_13",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names The Guardian as the outlet Scott Aaronson 'told,' attributing the story to a named outlet within the story text."
+    },
+    {
+      "story_id": "story_6",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with the death toll ('Four Killed') when the story is primarily about the scale and strategic context of ongoing drone exchanges between Russia and Ukraine."
+    },
+    {
+      "story_id": "story_6",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "This story reports at least four people killed in strikes on civilian cities and is left open in the regular Geopolitics section, while comparable mass-casualty or violent-event content would be expected in the collapsed Difficult News section; war coverage policy responses belong in regular sections but strike fatalities in named cities blur that line here."
+    },
+    {
+      "story_id": "story_13",
+      "check": "unsupported_significance",
+      "severity": "medium",
+      "note": "The summary states the timeline for practical impact 'could be as short as a few months,' which is presented as a near-certain near-term risk, but Aaronson himself characterised the situation as 'credible rumors rather than confirmed findings,' making this framing unsupported by the reported facts."
+    },
+    {
+      "story_id": "story_13",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The word 'severe' in 'the implications would be severe and wide-ranging' is alarm language that goes beyond neutral factual description."
+    },
+    {
+      "story_id": "story_0",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason restates much of the headline and brief rather than adding independent justification for top placement."
+    }
+  ]
+}
