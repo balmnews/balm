@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-02",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 15,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 9,
+    "long_briefs": {
+      "story_1": 41,
+      "story_5": 51,
+      "story_6": 44,
+      "story_8": 41,
+      "story_10": 51,
+      "story_13": 51
+    },
+    "single_story_categories": [
+      "ECONOMY",
+      "NATURAL EVENTS",
+      "SPORTS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_4",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason largely restates the headline and brief rather than adding distinct context for why the story is featured today."
+    },
+    {
+      "story_id": "story_12",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' as a source within the story text ('corporate filings examined by the New York Times'), which is an in-text outlet attribution rather than a Source links entry."
+    },
+    {
+      "story_id": "story_14",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "The story leads with a missing/presumed-dead individual and multiple water rescues as primary news content; this is an individual tragedy and mass-casualty-adjacent event presented openly, while the policy rationale (shelter capacity gap for unhoused residents) is secondary, making it comparable to content that should be in the DIFFICULT NEWS section or requires a stronger systemic framing to justify open placement."
+    },
+    {
+      "story_id": "story_14",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with 'One Person Missing,' foregrounding a death detail rather than the broader storm event, which is the primary news value."
+    },
+    {
+      "story_id": "story_1",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The final sentence ('the state visit from China represents a step toward that legitimacy') presents an inferential conclusion about international nuclear recognition that the reported facts — a ceremonial state visit — do not directly establish."
+    }
+  ]
+}
