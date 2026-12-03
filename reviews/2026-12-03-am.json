@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-03",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 15,
+    "visible_count": 13,
+    "difficult_count": 2,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 7,
+    "long_briefs": {
+      "story_0": 52,
+      "story_2": 44,
+      "story_5": 41,
+      "story_7": 54,
+      "story_8": 54,
+      "story_10": 47,
+      "story_11": 42,
+      "story_13": 51,
+      "story_14": 47
+    },
+    "single_story_categories": [
+      "ECONOMY",
+      "GEOPOLITICS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_7",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "This story centers on a mass-casualty event (the 2009 Fort Hood shooting killing 13 people) and an execution, which are distressing content comparable to what belongs in the DIFFICULT NEWS section, yet it appears open in the regular Domestic Policy section rather than collapsed."
+    },
+    {
+      "story_id": "story_7",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with 'killing 13 people in the 2009 Fort Hood shooting,' foregrounding the violent death toll rather than the legal/policy story about the execution proceeding."
+    },
+    {
+      "story_id": "story_6",
+      "check": "loaded_language",
+      "severity": "medium",
+      "note": "The headline phrase 'Putting Millions of Enrollees at Risk of Losing Coverage' is alarm framing; the story itself reports this more neutrally as a potential outcome, and the headline could state the fact without the alarming framing."
+    },
+    {
+      "story_id": "story_13",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "This story includes deaths, rescues, and a missing presumed-dead person as primary content; the mass-casualty/tragedy elements are open here while comparable individual-harm events would normally be collapsed, and the systemic climate angle, while present, does not clearly dominate over the disaster reporting."
+    },
+    {
+      "story_id": "story_0",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "A mass-casualty attack killing at least 10 civilians and injuring more than 50 is reported open in the Geopolitics section; while war coverage belongs in regular sections, the primary news value here is the deadly strike on civilians, which is the kind of large-scale violent tragedy the DIFFICULT NEWS section is designed to hold."
+    },
+    {
+      "story_id": "story_0",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with the death toll and violent details ('Kill at Least 10,' 'Strike Shopping Center and German Embassy') rather than the geopolitical or diplomatic story."
+    },
+    {
+      "story_id": "story_8",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason largely restates the headline ('global temperatures surpassing 2°C … for nearly two weeks … marks a significant and unprecedented climate milestone') without adding distinct justification for top placement."
+    }
+  ]
+}
