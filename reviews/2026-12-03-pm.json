@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-03",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 5,
+    "long_briefs": {
+      "story_0": 41,
+      "story_5": 44,
+      "story_7": 47,
+      "story_8": 42,
+      "story_9": 52,
+      "story_10": 45,
+      "story_11": 51,
+      "story_12": 55
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "ECONOMY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_1",
+      "check": "other",
+      "severity": "low",
+      "note": "The brief and full text refer to 'UK Prime Minister Andy Burnham,' but Andy Burnham is the Mayor of Greater Manchester, not the UK Prime Minister; this appears to be a factual error in the edition."
+    },
+    {
+      "story_id": "story_8",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "The story summarizes the mass-casualty Fort Hood attack in its brief and full text ('killing 13 people and wounding dozens more') as open content, while comparable mass-casualty events are placed in the collapsed Difficult News section."
+    },
+    {
+      "story_id": "story_10",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' as the source of a specific report ('the New York Times reported'), which is an in-text outlet attribution rather than a Source links citation."
+    },
+    {
+      "story_id": "story_5",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The phrase 'repeated mass casualty shootings — including at schools' in the full summary introduces alarm framing beyond what is needed to describe the legal proceedings."
+    },
+    {
+      "story_id": "story_2",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The sentence 'A related development reported Thursday indicates Syria's naval chief was killed during a Saudi military exercise' is introduced without explanation of its connection to the story's economic theme or sufficient factual context, making its inclusion feel unsupported."
+    }
+  ]
+}
