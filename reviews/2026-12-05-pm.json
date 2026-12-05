@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-05",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 2,
+    "top_story_cap": 3,
+    "single_outlet_count": 12,
+    "long_briefs": {
+      "story_9": 43,
+      "story_15": 42
+    },
+    "single_story_categories": [
+      "NATURAL EVENTS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_4",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "A militant attack killing eight people and taking hostages is a mass-casualty violent crime and should be in the DIFFICULT NEWS section, not left open in Geopolitics alongside collapsed comparable events."
+    },
+    {
+      "story_id": "story_9",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "The execution story is placed in Domestic Policy (open), but it centers on a mass-casualty crime and its violent punishment; a comparable event would be collapsed in DIFFICULT NEWS."
+    },
+    {
+      "story_id": "story_9",
+      "check": "category_fit",
+      "severity": "medium",
+      "note": "The story is primarily about the military execution of a convicted mass shooter and military capital-punishment procedure, not a domestic policy development; it sits awkwardly in Domestic Policy."
+    },
+    {
+      "story_id": "story_1",
+      "check": "outlet_attribution",
+      "severity": "high",
+      "note": "The full summary names 'the New York Times' as a source within the story text ('Sources from the New York Times noted…'), which is an in-text outlet attribution, not a Source links line."
+    },
+    {
+      "story_id": "story_2",
+      "check": "headline_framing",
+      "severity": "low",
+      "note": "The headline leads with the aircraft going down and the injury context rather than the broader geopolitical or technological significance (drone-boat rescue, Strait of Hormuz tensions) that the Top Story reason emphasizes."
+    },
+    {
+      "story_id": "story_15",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "'Drives' in the headline implies a causal force that may overstate certainty, and 'More Severe Weather Possible' edges toward alarm framing for a forecast caveat."
+    },
+    {
+      "story_id": "story_5",
+      "check": "unsupported_significance",
+      "severity": "medium",
+      "note": "The brief states the reduction is 'approaching the largest reduction in the federal workforce since World War II' but the full summary only says the figures place the administration 'within reach of a historical benchmark,' which is vaguer; neither version establishes that the current figure has actually been verified as the second-largest, making the comparative claim unsupported by the reported facts."
+    }
+  ]
+}
