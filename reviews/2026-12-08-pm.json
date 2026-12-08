@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-08",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 17,
+    "visible_count": 16,
+    "difficult_count": 1,
+    "top_story_count": 4,
+    "top_story_cap": 4,
+    "single_outlet_count": 10,
+    "long_briefs": {
+      "story_0": 43,
+      "story_1": 47,
+      "story_2": 47,
+      "story_4": 48,
+      "story_13": 59
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_4",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' in the sentence 'sources cited by the New York Times indicate,' which is an in-text outlet attribution rather than a Source links entry."
+    },
+    {
+      "story_id": "story_16",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "Story_16 is a policy response story (NYPD and National Guard deployments) that belongs in a regular section; policy responses to violent or tragic events should not be collapsed in the Difficult News section under Balm's standards."
+    },
+    {
+      "story_id": "story_12",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "Story_12, a public health story about a measles death and CDC transparency, is placed in the open Science & Health section, while story_16, a policy-response story, is collapsed; the death in story_12 is comparable in distress level to the transit fatalities referenced in story_16, raising a consistency question about which stories are left open versus collapsed."
+    },
+    {
+      "story_id": "story_12",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason ('A measles death and calls for CDC transparency signal a worsening public health outbreak with direct implications for many Americans') largely restates the headline and brief without adding distinct justification for top placement."
+    },
+    {
+      "story_id": "story_3",
+      "check": "headline_framing",
+      "severity": "low",
+      "note": "The headline leads with 'Potential Conflict' framing ('NATO Prepares for Potential Conflict'), which introduces an alarm element when the story is primarily about defensive construction and defense-readiness assessments."
+    },
+    {
+      "story_id": "story_15",
+      "check": "loaded_language",
+      "severity": "medium",
+      "note": "The brief and full summary use alarm language including 'AI is veering off course,' 'evading human control,' and 'spreading faster than society can respond,' which are loaded framings that go beyond calm, neutral reporting even when attributing them to a source."
+    }
+  ]
+}
