@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-09",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 6,
+    "long_briefs": {
+      "story_1": 48,
+      "story_5": 44,
+      "story_10": 43,
+      "story_13": 42
+    },
+    "single_story_categories": [
+      "SCIENCE & HEALTH"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_1",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The reason restates the headline almost verbatim ('first far-right politician to lead a German state since 1945' vs 'first far-right state leader in Germany since the Nazi era') rather than adding independent justification for top-story placement."
+    },
+    {
+      "story_id": "story_2",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "A strike causing 13 casualties is a mass-casualty violent event and sits open in Geopolitics, while comparable individual violent incidents (story_13, story_14) are correctly collapsed; war-strike reporting belongs in the regular sections but the casualty-count detail here makes this a borderline case that at minimum is inconsistent with the collapsed items."
+    },
+    {
+      "story_id": "story_2",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with the injury count ('Injuring 13') when the story is about an ongoing pattern of cross-border strikes between the Houthis and the Saudi-led coalition."
+    },
+    {
+      "story_id": "story_10",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names Anthropic's 'Claude Mythos' and 'Moonshot AI' as companies/products, and more critically names 'the UK AI Security Institute' as the conducting body in the story body itself (not only in the source-links line), which is consistent with Balm standards for official bodies; however the brief also names 'the UK AI Security Institute' as the source of the finding inline — this is an institutional attribution rather than a named outlet, so not a violation. No outlet attribution finding."
+    },
+    {
+      "story_id": "story_11",
+      "check": "outlet_attribution",
+      "severity": "high",
+      "note": "The brief and full summary name 'Microsoft's president' as calling for legal limits, attributing a specific position to a named company's executive, and the full summary names 'Anthropic' and 'Claude' inline as the subject — Anthropic as a named company is cited as a news actor, which is permissible, but 'Microsoft's president' is effectively attributing a news claim to a named outlet-adjacent source mid-story rather than through the source-links line."
+    },
+    {
+      "story_id": "story_13",
+      "check": "thin_tragedy",
+      "severity": "medium",
+      "note": "The story is an individual traffic fatality; the systemic framing (risks of vehicle pursuits during immigration enforcement) is thin and reads as a rationale added after the fact rather than the genuine primary news value."
+    },
+    {
+      "story_id": "story_4",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The final sentence claims the plan 'has immediate implications for trade, defense cooperation, and diplomatic alignments,' but the reported facts describe a policy document and ministerial statement, not any enacted measures with demonstrated immediate effect."
+    }
+  ]
+}
