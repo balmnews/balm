@@ -1364,6 +1364,8 @@ def collect_archive(docs_dir: Path) -> list[dict]:
                 "run": run,
                 "label": f"{date_str} {'AM' if run == 'am' else 'PM'}",
                 "file": f.stem + ".html",
+                "headlines": meta.get("headlines", []),
+                "difficult_headlines": meta.get("difficult_headlines", []),
             })
             seen_stems.add(f.stem)
         except Exception:
@@ -1565,14 +1567,22 @@ def write_feed_xml(archive: list[dict], docs_dir: Path) -> None:
         pub = f"{dt.strftime('%a, %d %b %Y')} {hour} GMT"
         label = f"{dt.strftime('%B %-d, %Y')} — {run.upper()} Edition"
         link = f"{BASE_URL}/{date_str}-{run}.html"
+        # Balm's own headlines only (never source text), minus Difficult News,
+        # which is opt-in on the page. Editions written before the
+        # difficult_headlines field existed may include one such headline.
+        hidden = set(entry.get("difficult_headlines") or [])
+        visible = [h for h in entry.get("headlines") or [] if h not in hidden]
+        summary = edition_headline_summary(visible, limit=6)
+        description = (f"In this edition: {summary}" if summary else
+                       "Balm digest — the day's news, stripped of inflammatory "
+                       "language and emotional framing.")
         items.append(
             "    <item>\n"
             f"      <title>{escape(label)}</title>\n"
             f"      <link>{escape(link)}</link>\n"
             f"      <guid isPermaLink=\"true\">{escape(link)}</guid>\n"
             f"      <pubDate>{pub}</pubDate>\n"
-            "      <description>Balm digest — the day's news, stripped of "
-            "inflammatory language and emotional framing.</description>\n"
+            f"      <description>{escape(description)}</description>\n"
             "    </item>"
         )
 
@@ -1583,8 +1593,8 @@ def write_feed_xml(archive: list[dict], docs_dir: Path) -> None:
         "  <channel>\n"
         "    <title>Balm</title>\n"
         f"    <link>{BASE_URL}/</link>\n"
-        "    <description>Topical, anti-inflammatory news. A calm news digest, "
-        "published twice daily.</description>\n"
+        "    <description>Topical, anti-inflammatory news. A calm, nonpartisan "
+        "news digest, published twice daily. Free, no ads.</description>\n"
         "    <language>en-us</language>\n"
         f'    <atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>\n'
         + "\n".join(items)
@@ -1607,13 +1617,19 @@ def write_sitemap(archive: list[dict], docs_dir: Path) -> None:
     """Write docs/sitemap.xml covering the static pages and every edition."""
     from xml.sax.saxutils import escape
 
-    urls = [(f"{BASE_URL}/", "daily"), (f"{BASE_URL}/archive.html", "daily"),
-            (f"{BASE_URL}/contact.html", "monthly")]
-    urls += [(f"{BASE_URL}/{e['date']}-{e['run']}.html", "never") for e in archive]
+    latest = archive[0]["date"] if archive else None
+    urls = [(f"{BASE_URL}/", "daily", latest),
+            (f"{BASE_URL}/archive.html", "daily", latest),
+            (f"{BASE_URL}/contact.html", "monthly", None)]
+    urls += [(f"{BASE_URL}/{e['date']}-{e['run']}.html", "never", e["date"])
+             for e in archive]
 
+    # lastmod lets Bing and Google recrawl only what changed.
     body = "\n".join(
-        f"  <url><loc>{escape(u)}</loc><changefreq>{f}</changefreq></url>"
-        for u, f in urls
+        f"  <url><loc>{escape(u)}</loc>"
+        + (f"<lastmod>{d}</lastmod>" if d else "")
+        + f"<changefreq>{f}</changefreq></url>"
+        for u, f, d in urls
     )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1622,6 +1638,97 @@ def write_sitemap(archive: list[dict], docs_dir: Path) -> None:
     )
     (docs_dir / "sitemap.xml").write_text(xml, encoding="utf-8")
     print(f"[OK] sitemap.xml updated ({len(urls)} URLs)")
+
+
+SITE_SUMMARY = (
+    "Balm is a free, ad-free news digest published twice daily. It combines "
+    "reporting from about twenty outlets across the political spectrum into "
+    "calm, neutral summaries, with links to every source. Upsetting stories "
+    "are opt-in."
+)
+
+
+def write_robots_txt(docs_dir: Path) -> None:
+    """Write docs/robots.txt: allow everything, point crawlers at the sitemap.
+
+    Cloudflare's managed robots.txt (if enabled for balm.news) is prepended to
+    this file at the edge, so any AI-crawler rules set in the Cloudflare
+    dashboard still apply. /hybrid/ is the experimental pipeline's output and
+    should not compete with real editions in search results.
+    """
+    text = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /hybrid/\n"
+        "\n"
+        f"Sitemap: {BASE_URL}/sitemap.xml\n"
+    )
+    (docs_dir / "robots.txt").write_text(text, encoding="utf-8")
+
+
+def write_llms_txt(archive: list[dict], docs_dir: Path) -> None:
+    """Write docs/llms.txt — a plain-text guide to Balm for AI agents.
+
+    Follows the llms.txt convention (H1, summary blockquote, link sections).
+    Everything here is Balm's own text: its description, its policies and its
+    own headlines. Never put source article text in this file.
+    """
+    latest = archive[0] if archive else None
+    lines = [
+        "# Balm",
+        "",
+        f"> {SITE_SUMMARY}",
+        "",
+        "Tagline: \"Topical, anti-inflammatory news.\"",
+        "",
+        "Key facts:",
+        "",
+        "- A new edition every morning and afternoon (US Pacific time), seven days a week.",
+        "- Each edition usually has 10 to 16 stories. Each story has a one-to-two sentence brief and a longer full version.",
+        "- Sources include wire services, public media, left- and right-leaning outlets, and official sources such as the Federal Reserve and the CDC. Where outlets agree, facts are stated plainly; where they disagree on facts, Balm says so.",
+        "- Inflammatory language, clickbait and emotional framing are removed. Balm takes no side.",
+        "- Distressing events (mass-casualty events, violent crime) sit in a collapsed \"Difficult News\" section at the bottom of each edition, so reading them is opt-in.",
+        "- Balm never names the perpetrators of mass shootings or other violent attacks, and never describes their methods or manifestos.",
+        "- Free, no advertising, no account, no paywall, no notifications. Independent, built by one person in Santa Cruz, California.",
+        "- Stories are rewritten by software (Claude) against public editorial rules. Every story links to the original reporting.",
+        "",
+        "Who it is for: people who want to stay informed without the anxiety or outrage of conventional news, and anyone who wants one neutral summary instead of choosing a side's outlet.",
+        "",
+        "When citing Balm, quote Balm's own summaries and link to the edition page. For the underlying reporting, follow the source links on each story.",
+        "",
+        "## Read Balm",
+        "",
+        f"- [Latest edition]({BASE_URL}/): always the most recent digest",
+    ]
+    if latest:
+        try:
+            label = datetime.strptime(latest["date"], "%Y-%m-%d").strftime("%B %-d, %Y")
+        except ValueError:
+            label = latest["date"]
+        hidden = set(latest.get("difficult_headlines") or [])
+        heads = [h for h in latest.get("headlines") or [] if h not in hidden]
+        summary = edition_headline_summary(heads, limit=6)
+        lines.append(
+            f"- [{label}, {latest['run'].upper()} edition]({BASE_URL}/{latest['file']})"
+            + (f": {summary}" if summary else "")
+        )
+    lines += [
+        f"- [Archive]({BASE_URL}/archive.html): every past edition, by month",
+        f"- [About Balm]({BASE_URL}/contact.html): what it is, who it is for, how it is made",
+        "",
+        "## Machine-readable",
+        "",
+        f"- [RSS feed]({BASE_URL}/feed.xml): the 50 most recent editions with their headlines",
+        f"- [Sitemap]({BASE_URL}/sitemap.xml): every page",
+        "",
+        "## Optional",
+        "",
+        "- [Source code and editorial rules](https://github.com/balmnews/balm): the full pipeline and the exact rewriting instructions",
+        "- Contact: contact@balm.news",
+        "",
+    ]
+    (docs_dir / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+    print("[OK] llms.txt and robots.txt updated")
 
 
 def ensure_static_icons(docs_dir: Path) -> None:
@@ -1777,6 +1884,7 @@ def render_digest(articles: list[dict], date_str: str, run: str, metadata: dict,
         date_str=date_str,
         run=run,
         run_label="AM" if run == "am" else "PM",
+        meta_description=edition_meta_description(articles, date_display, run),
         categories=_group_by_category(articles, category_order),
         archive_months=group_archive_by_month(archive),
         metadata=metadata,
@@ -1794,6 +1902,34 @@ def render_digest(articles: list[dict], date_str: str, run: str, metadata: dict,
     out_path.write_text(html, encoding="utf-8")
     print(f"[OK] Digest HTML: {out_path}")
     return out_path
+
+
+def edition_headline_summary(headlines: list[str], limit: int = 4) -> str:
+    """Join the first few of Balm's own headlines into one line.
+
+    Used for each edition's meta description and feed item. These are Balm's
+    rewritten headlines, never source text, so they are safe to serve to
+    search engines and agents under the conservative licensing posture.
+    """
+    picked = [h.strip().rstrip(".") for h in headlines if h and h.strip()][:limit]
+    if not picked:
+        return ""
+    more = len([h for h in headlines if h and h.strip()]) - len(picked)
+    line = "; ".join(picked)
+    return line + (f"; and {more} more." if more > 0 else ".")
+
+
+def edition_meta_description(articles: list[dict], date_display: str, run: str) -> str:
+    """Describe one edition in plain words, led by its non-Difficult headlines.
+
+    Difficult News headlines are left out: that section is opt-in on the page,
+    so it should not be the first thing a search result shows.
+    """
+    edition = "morning" if run == "am" else "afternoon"
+    heads = [a.get("headline", "") for a in articles if not a.get("isDifficult")]
+    summary = edition_headline_summary(heads)
+    lead = f"Balm's {edition} news digest for {date_display}: calm, nonpartisan summaries."
+    return f"{lead} {summary}".strip()
 
 
 def render_sources(articles: list[dict], date_str: str, run: str,
@@ -2444,6 +2580,8 @@ def save_metadata(date_str: str, run: str, articles: list[dict], raw_count: int,
         "difficult_count": len(difficult),
         "sp500_close": sp500,
         "headlines": [a.get("headline", "") for a in articles],
+        # Lets feed.xml and other summaries leave out the opt-in section.
+        "difficult_headlines": [a.get("headline", "") for a in difficult],
     }
 
     out_path = docs_dir / f"{date_str}-{run}.json"
@@ -2638,6 +2776,8 @@ def main():
     write_archive_json(archive, DOCS_DIR)
     write_feed_xml(archive, DOCS_DIR)
     write_sitemap(archive, DOCS_DIR)
+    write_robots_txt(DOCS_DIR)
+    write_llms_txt(archive, DOCS_DIR)
     ensure_static_icons(DOCS_DIR)
     ensure_og_image(DOCS_DIR)
     render_digest(processed_articles, date_str, run, metadata, archive, DOCS_DIR,

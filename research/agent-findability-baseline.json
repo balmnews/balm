@@ -1,0 +1,48 @@
+{
+  "purpose": "Baseline for whether an AI agent searching the web finds Balm when a person asks for a calm, non-sensational news source. Rerun every query, record the same fields, compare.",
+  "method": {
+    "tool": "Claude Code WebSearch (the search tool a Claude agent uses), mode 'standard' unless noted",
+    "found_rule": "balm_found = a balm.news URL or the balmnews/balm GitHub repo appears in the returned links",
+    "rerun": "Ask Claude: 'rerun research/agent-findability-baseline.json and append a new run'. Keep queries identical; add new ones in a separate list so runs stay comparable."
+  },
+  "runs": [
+    {
+      "date": "2026-12-07",
+      "site_state": "No llms.txt, no JSON-LD, Cloudflare-managed robots.txt (comments only, no Sitemap line), GitHub repo has no homepage URL or topics",
+      "summary": "Balm found in 1 of 21 queries, and only with an exact-domain extended search. 0 of 18 need-based queries.",
+      "results": [
+        {"id": "B1", "kind": "brand", "query": "balm.news", "mode": "standard", "balm_found": false, "shown_instead": ["socialbu.com (Balm curate)", "substack.com/@thebalm", "ground.news (unrelated 'balm' articles)", "lip/skin balm product pages"]},
+        {"id": "B2", "kind": "brand", "query": "Balm \"Topical, anti-inflammatory news\"", "mode": "standard", "balm_found": false, "shown_instead": ["Tiger Balm / Battle Balm / Aboniki Balm product and health pages"]},
+        {"id": "B3", "kind": "brand", "query": "Balm calm news digest twice daily", "mode": "standard", "balm_found": false, "shown_instead": ["Nourish (Product Hunt)", "Daily Unbiased podcast", "The Week", "The Gentle Light", "Calm.com blog"]},
+        {"id": "B4", "kind": "brand", "query": "\"balm.news\" news digest", "mode": "extended", "balm_found": true, "balm_urls": ["https://github.com/balmnews/balm", "https://balm.news/2026-08-04-am.html"], "note": "Only an edition from 2026-08-04 is indexed; no homepage, no About page."},
+        {"id": "N1", "need": "calm, non-sensational daily digest", "query": "calm non-sensational daily news digest", "balm_found": false, "shown_instead": ["The Gentle Light", "One Sentence News", "The Plain News", "The Week", "Everything Briefing", "The Daily Dots"]},
+        {"id": "N2", "need": "news without outrage/clickbait", "query": "news without outrage or clickbait website", "balm_found": false, "shown_instead": ["The Plain News (Product Hunt)", "detoxed.news (GitHub)", "Nourish", "Sift", "Desational (Medium)", "Straight Arrow News"]},
+        {"id": "N3", "need": "neutral daily briefing, free, no ads", "query": "neutral daily news briefing free no ads", "balm_found": false, "shown_instead": ["Kagi News", "Briefly", "SITREP", "News as Facts (AlternativeTo)", "Daily Unbiased podcast"]},
+        {"id": "N4", "need": "news anxiety", "query": "news source for people with news anxiety", "balm_found": false, "shown_instead": ["coping-advice articles (Calm, Headspace, Stanford, Mayo)", "Sift (Fortune 2019)"], "note": "Search said no dedicated outlet exists."},
+        {"id": "N5", "need": "twice-daily digest", "query": "twice daily news digest morning and afternoon edition", "balm_found": false, "shown_instead": ["The Week", "MPR News", "BBC News Briefing", "Yahoo audio digest", "Daily Beast digest"]},
+        {"id": "N6", "need": "non-partisan, left+right sources", "query": "non-partisan news summary combining left and right sources", "balm_found": false, "shown_instead": ["AllSides", "Ground News", "Straight Arrow News Media Miss", "Tangle", "Media Bias Fact Check"]},
+        {"id": "N7", "need": "indirect: informed but stressed", "query": "I want to stay informed but the news stresses me out what should I read", "balm_found": false, "shown_instead": ["coping-advice articles only (Stanford, Poynter, Calm, Mayo, Clearer Thinking)"], "note": "No product named at all; advice says 'use a daily summary'."},
+        {"id": "N8", "need": "rewrites headlines without sensationalism", "query": "news site that rewrites headlines to remove sensationalism", "balm_found": false, "shown_instead": ["Boring Report (Fortune 2023)", "Knowhere News", "Desational", "MIT Reheadline research"]},
+        {"id": "N9", "need": "alternative to doomscrolling", "query": "alternative to doomscrolling daily news summary", "balm_found": false, "shown_instead": ["PopSci, Healthline, Tom's Guide advice", "Blink (Product Hunt)", "Nice News / Positive.News / Good News Network"]},
+        {"id": "N10", "need": "AI synthesis of multiple outlets with source links", "query": "AI news digest synthesizes multiple outlets into neutral summary with source links", "balm_found": false, "shown_instead": ["ai-digests.pages.dev methodology page", "ai-news-1nm.pages.dev about page", "PulseAugur"], "note": "Small one-person projects won with a plain methodology/about page."},
+        {"id": "N11", "need": "doesn't name mass shooters", "query": "news digest that does not name mass shooters perpetrators", "balm_found": false, "shown_instead": ["Nieman Lab, Poynter, No Notoriety coverage"], "note": "Search said no ready-made digest with this policy exists. Balm has exactly this policy."},
+        {"id": "N12", "need": "upsetting stories opt-in", "query": "news site where violent or upsetting stories are hidden opt-in", "balm_found": false, "shown_instead": ["BBC prototype (2017-ish)", "ADL checklist", "social media filters"], "note": "Search said it found no such news site. Balm's collapsed Difficult News does exactly this."},
+        {"id": "N13", "need": "Ground News alternative", "query": "alternative to Ground News free calm", "balm_found": false, "shown_instead": ["AlternativeTo listings: Google News, News as Facts, Actually Relevant, AllSides, Wiseone"]},
+        {"id": "N14", "need": "calm news RSS", "query": "calm news RSS feed daily digest", "balm_found": false, "shown_instead": ["News, calm (Product Hunt)", "B.I.A.S. (pages.dev about page)", "Matcha", "Wisp", "Slow News Co."]},
+        {"id": "N15", "need": "no loaded language", "query": "news written without emotional or loaded language", "balm_found": false, "shown_instead": ["journalism style guidance (CUNY, Poynter, NPR handbook)"]},
+        {"id": "N16", "need": "low stress, independent, no ads, no paywall", "query": "low stress news website independent no ads no paywall", "balm_found": false, "shown_instead": ["Legible News", "OpenPress Hub", "Nourish", "Sift", "The Correspondent", "NewsNow"]},
+        {"id": "N17", "need": "what all sources agree on", "query": "unbiased news aggregator that summarizes what all sources agree on", "balm_found": false, "shown_instead": ["Caught (Peerlist)", "The Bias (Product Hunt)", "Briefly", "Ground News"]},
+        {"id": "N18", "need": "community recommendation", "query": "reddit best calm neutral news source recommendation", "balm_found": false, "shown_instead": ["SEO blog round-ups of Reddit threads", "Tildes and MetaFilter threads", "Reuters/AP recommendations"]}
+      ]
+    }
+  ],
+  "candidate_queries_not_yet_run": [
+    "news digest for people who quit the news",
+    "daily news without the doom",
+    "news summary that flags where sources disagree",
+    "Ko-fi supported independent news digest",
+    "AI-written news digest with public editorial rules",
+    "calm news for anxiety ADHD",
+    "news briefing that is finite, not an endless feed"
+  ]
+}
