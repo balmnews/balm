@@ -514,7 +514,7 @@ A December 2026 baseline (`research/agent-findability-baseline.json`) found Balm
 
 Generated each run in step 14, all **Balm's own text only — never source article text** (licensing posture):
 
-- **`docs/robots.txt`** — `write_robots_txt()`: allow all, `Disallow: /hybrid/`, and a `Sitemap:` line. Cloudflare's managed robots.txt, if enabled, is prepended at the edge, so dashboard AI-crawler rules still apply on top.
+- **`docs/robots.txt`** — `write_robots_txt()`: allow all, `Disallow: /hybrid/`, a `Sitemap:` line, and `Content-Signal: search=yes, ai-input=yes`. `ai-train` is deliberately unset (no preference) under the conservative licensing posture; set it only as a deliberate decision. Cloudflare's managed robots.txt, if enabled, is prepended at the edge, so dashboard AI-crawler rules still apply on top.
 - **`docs/llms.txt`** — `write_llms_txt()`: llms.txt-convention summary, key facts, who it's for, latest edition with its visible headlines, and links. Wording shares `SITE_SUMMARY` with the JSON-LD.
 - **JSON-LD** — `templates/_site_jsonld.html`, included in `index.html` and `contact.html`: `NewsMediaOrganization` + `WebSite` (+ `AboutPage` on About). No email address in it, because Cloudflare email obfuscation may rewrite it. Keep its description in step with `SITE_SUMMARY`.
 - **Per-edition descriptions** — `edition_meta_description()` builds each digest's meta/OG/Twitter description from its non-Difficult headlines; `write_feed_xml()` puts the same kind of headline line in each feed item. Both leave out Difficult News headlines (that section is opt-in on the page), using the `difficult_headlines` metadata field; editions before 2026-12-10 lack that field and may include one.

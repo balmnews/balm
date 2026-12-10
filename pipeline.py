@@ -1656,8 +1656,14 @@ def write_robots_txt(docs_dir: Path) -> None:
     dashboard still apply. /hybrid/ is the experimental pipeline's output and
     should not compete with real editions in search results.
     """
+    # Content-Signal (contentsignals.org): yes to search indexing and to AI
+    # answers that cite Balm (ai-input). ai-train is deliberately left unset
+    # ("no preference"): Balm's text is derived from other outlets' reporting
+    # and no lawyer has reviewed that boundary, so Balm does not grant
+    # training rights explicitly.
     text = (
         "User-agent: *\n"
+        "Content-Signal: search=yes, ai-input=yes\n"
         "Allow: /\n"
         "Disallow: /hybrid/\n"
         "\n"

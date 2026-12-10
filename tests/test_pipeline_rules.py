@@ -196,6 +196,8 @@ class DiscoverabilityTests(unittest.TestCase):
         self.assertIn("Fed holds rates", xml)
         self.assertNotIn("Attack", xml)
         self.assertIn("Sitemap: https://balm.news/sitemap.xml", robots)
+        self.assertIn("Content-Signal: search=yes, ai-input=yes", robots)
+        self.assertNotIn("ai-train", robots)
         self.assertTrue(llms.startswith("# Balm\n"))
         self.assertNotIn("Attack", llms)
 
