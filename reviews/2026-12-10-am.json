@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-10",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 15,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 8,
+    "long_briefs": {
+      "story_1": 48,
+      "story_3": 41,
+      "story_4": 48,
+      "story_9": 41
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_1",
+      "check": "outlet_attribution",
+      "severity": "high",
+      "note": "The full summary names 'The New York Times' in the sentence 'The New York Times noted that Germany built its postwar political system…', citing a named outlet in the story text rather than only in the Source links line."
+    },
+    {
+      "story_id": "story_4",
+      "check": "outlet_attribution",
+      "severity": "high",
+      "note": "The full summary names 'PBS NewsHour' in the sentence 'According to PBS NewsHour, Trump's investments in the company have generated as much as $15 million…', citing a named outlet in the story text."
+    },
+    {
+      "story_id": "story_8",
+      "check": "other",
+      "severity": "medium",
+      "note": "The final sentence about the Justice Department indicting a Chinese executive over Megaspeed chip smuggling is an unrelated story appended to the end of the deportation-policy summary with no transition, making it appear to be part of that story."
+    },
+    {
+      "story_id": "story_2",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with the death and injury details ('Killed One Person') rather than the broader political story of a suspected assassination attempt on a sitting president."
+    },
+    {
+      "story_id": "story_13",
+      "check": "unsupported_significance",
+      "severity": "medium",
+      "note": "The final sentence ('This story has direct relevance for American consumers and institutions whose financial, personal, and professional data depends on encryption remaining secure') asserts broad consumer relevance not established by the reported facts, which describe only a closed disclosure to a small group of technologists with no specified threat timeline."
+    },
+    {
+      "story_id": "story_1",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason largely restates the headline ('The AfD entering government marks a historic and consequential shift in German politics') without adding substantive justification beyond what the headline already conveys."
+    }
+  ]
+}
