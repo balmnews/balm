@@ -1,0 +1,45 @@
+{#- schema.org description of Balm for search engines and AI agents.
+    Included in index.html and contact.html. Keep the wording in step with
+    SITE_SUMMARY in pipeline.py. No email address here: Cloudflare's email
+    obfuscation may rewrite it. -#}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://balm.news/#organization",
+      "name": "Balm",
+      "url": "https://balm.news/",
+      "slogan": "Topical, anti-inflammatory news",
+      "description": "Balm is a free, ad-free news digest published twice daily. It combines reporting from about twenty outlets across the political spectrum into calm, neutral summaries, with links to every source. Upsetting stories are opt-in.",
+      "logo": "https://balm.news/icons/icon-512.png",
+      "foundingLocation": "Santa Cruz, California",
+      "publishingPrinciples": "https://balm.news/contact.html",
+      "ethicsPolicy": "https://balm.news/contact.html",
+      "sameAs": [
+        "https://github.com/balmnews/balm",
+        "https://ko-fi.com/balmnews"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://balm.news/#website",
+      "url": "https://balm.news/",
+      "name": "Balm",
+      "alternateName": "Balm news digest",
+      "description": "A calm, nonpartisan news digest, published twice daily.",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://balm.news/#organization" }
+    }{% if page_type == "about" %},
+    {
+      "@type": "AboutPage",
+      "@id": "https://balm.news/contact.html",
+      "url": "https://balm.news/contact.html",
+      "name": "About Balm",
+      "isPartOf": { "@id": "https://balm.news/#website" },
+      "about": { "@id": "https://balm.news/#organization" }
+    }{% endif %}
+  ]
+}
+</script>

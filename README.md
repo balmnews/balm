@@ -1,8 +1,10 @@
 # Balm
 
-**The topical anti-inflammatory.**
+**Topical, anti-inflammatory news.**
 
-A daily news digest that delivers the same information as conventional media — without the inflammatory language, clickbait, or emotional manipulation. Fully static, AI-curated, published twice daily via GitHub Actions.
+**Read it at [balm.news](https://balm.news).** Balm is a free, ad-free, nonpartisan news digest published twice daily. It combines reporting from about twenty outlets across the political spectrum into calm, neutral summaries — without the inflammatory language, clickbait, or emotional manipulation — and links every story to its sources. Upsetting stories sit in a collapsed, opt-in section, and perpetrators of violence are never named.
+
+This repository is the whole pipeline: fully static, AI-curated with Claude, published twice daily via GitHub Actions.
 
 ---
 

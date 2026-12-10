@@ -4,6 +4,8 @@
 
 The tagline is a pun — *topical* meaning both current and applied to the surface. It is locked in; do not propose alternatives.
 
+**The tagline is never the only description.** Search engines and AI agents read "anti-inflammatory" literally and file Balm with skincare (a December 2026 test found Balm in 0 of 18 realistic agent queries; see Agent Findability below). So `<title>` tags and meta descriptions lead with a plain descriptor — *a calm, nonpartisan news digest, twice daily* — while the tagline stays in the masthead, `og:title`, the share card and the feed channel. Revisit the tagline itself only if the baseline rerun shows the plain descriptors are not enough.
+
 This document is the authoritative reference for any developer or AI agent maintaining or extending Balm. It is written to be self-sufficient: no external context should be required.
 
 ---
@@ -53,7 +55,7 @@ After each run, `index.html` is regenerated to point to the latest digest and re
 11. **Category order** — `order_categories()` asks Claude to suggest editorial section order based on today's significance; DIFFICULT NEWS always last; non-blocking
 12. **Edition review (log only)** — `review_edition()` has Claude read the finished edition in reading order against Balm's standards and writes findings plus deterministic stats to `reviews/YYYY-MM-DD-{am|pm}.json`; changes nothing in the edition and can never fail the run (see Edition Review Log below)
 13. **Audio** — ElevenLabs TTS from concatenated `full_summary` fields (currently disabled: `AUDIO_ENABLED = False`)
-14. **Archive and render** — `collect_archive()` + `write_archive_json()` + `write_feed_xml()` + `write_sitemap()` + `ensure_static_icons()` + `ensure_og_image()`, then digest HTML, sources page HTML, index.html, contact.html, and `archive.html` written from Jinja2 templates; top stories, category order, and market trend passed to digest/index templates
+14. **Archive and render** — `collect_archive()` + `write_archive_json()` + `write_feed_xml()` + `write_sitemap()` + `write_robots_txt()` + `write_llms_txt()` + `ensure_static_icons()` + `ensure_og_image()`, then digest HTML, sources page HTML, index.html, contact.html, and `archive.html` written from Jinja2 templates; top stories, category order, and market trend passed to digest/index templates
 15. **Podcast RSS** — `podcast.xml` updated (skipped when `AUDIO_ENABLED = False`)
 
 ### Sources page
@@ -76,7 +78,8 @@ Each digest has a companion sources page (`YYYY-MM-DD-am-sources.html`). It list
 │   ├── index.html           # Jinja2 template for the landing page
 │   ├── sources.html         # Jinja2 template for the companion sources page
 │   ├── archive.html         # Archive listing page
-│   └── contact.html         # Contact page
+│   ├── contact.html         # Contact page
+│   └── _site_jsonld.html    # schema.org JSON-LD, included by index + contact
 ├── docs/                    # All output goes here (GitHub Pages root)
 │   ├── index.html           # Regenerated each run — always shows latest digest
 │   ├── manifest.json        # PWA manifest
@@ -100,6 +103,8 @@ Each digest has a companion sources page (`YYYY-MM-DD-am-sources.html`). It list
 ├── manifest.json            # Source manifest (copied to docs/)
 ├── service-worker.js        # Source service worker (copied to docs/)
 ├── reviews/                 # Edition review logs (YYYY-MM-DD-{am|pm}.json) — NOT under docs/, never served
+├── research/
+│   └── agent-findability-baseline.json # Agent-search baseline queries + results; rerun to compare
 ├── tests/
 │   └── test_pipeline_rules.py # Unit tests for pure editorial rules (no network, no API)
 ├── requirements.txt
@@ -403,11 +408,14 @@ Each run saves a `YYYY-MM-DD-am.json` / `YYYY-MM-DD-pm.json` alongside the HTML 
   "categories": [],
   "difficult_count": 0,
   "sp500_close": null,
-  "headlines": []
+  "headlines": [],
+  "difficult_headlines": []
 }
 ```
 
 `sp500_close` is fetched from Yahoo Finance (unofficial endpoint) or Alpha Vantage free tier. Failure is non-blocking — the field stays null. This field exists to support a planned future feature: a timeline data overlay showing S&P 500 performance alongside editorial categories over time.
+
+`difficult_headlines` (added 2026-12-10) lists the Difficult News headlines so the feed, llms.txt and meta descriptions can leave them out.
 
 `headlines` is a list of all published article headlines in display order. It is read by the PM edition's `filter_pm_duplicates()` step to identify which PM stories are genuine new developments vs. AM repeats. Preserving the `headlines` field is required for PM deduplication to function.
 
@@ -498,7 +506,21 @@ Four assets exist so Balm survives contact with link scrapers and feed readers. 
 - **`docs/og-image.png`** — the 1200×630 social share card, built by `ensure_og_image()`. Posting any Balm URL to Reddit, Bluesky, LinkedIn, or iMessage renders this. It reuses the masthead's tracking and stroke ratios (see Icons below) over parchment, with the tagline in Source Serif 4 italic. **This does not violate the image-free rule** — that rule is about images *inside* the digest; this is a link preview and never appears on the site. The function returns early if the file exists, so its three font downloads only run on a fresh checkout.
 - **Open Graph + Twitter Card tags** — on all five templates, with absolute URLs (scrapers reject relative ones), plus `<link rel="canonical">`. Digest and sources pages carry date-specific titles. Before this, digest pages had no OG tags at all and the index had no `og:image`, so shared links previewed as bare text.
 - **`docs/feed.xml`** — a reader-facing RSS feed of the 50 most recent editions, written by `write_feed_xml()`. Distinct from `podcast.xml`, which is audio and gated on `AUDIO_ENABLED`; this one is text and always published. Feed readers matter disproportionately to Balm's audience, who use them precisely to avoid apps and notifications. All templates advertise it via `<link rel="alternate">`.
-- **`docs/sitemap.xml`** — static pages plus every edition, written by `write_sitemap()`.
+- **`docs/sitemap.xml`** — static pages plus every edition, written by `write_sitemap()`, with `<lastmod>` dates so search engines recrawl only what changed.
+
+### Agent Findability (added 2026-12-10)
+
+A December 2026 baseline (`research/agent-findability-baseline.json`) found Balm in **0 of 18** realistic agent requests ("calm news digest", "news without outrage", "a digest that doesn't name shooters", …) and only via exact-domain deep search. The cause is mainly indexing and third-party presence, not markup. Rerun the same queries after any change here and append a dated run to that file.
+
+Generated each run in step 14, all **Balm's own text only — never source article text** (licensing posture):
+
+- **`docs/robots.txt`** — `write_robots_txt()`: allow all, `Disallow: /hybrid/`, and a `Sitemap:` line. Cloudflare's managed robots.txt, if enabled, is prepended at the edge, so dashboard AI-crawler rules still apply on top.
+- **`docs/llms.txt`** — `write_llms_txt()`: llms.txt-convention summary, key facts, who it's for, latest edition with its visible headlines, and links. Wording shares `SITE_SUMMARY` with the JSON-LD.
+- **JSON-LD** — `templates/_site_jsonld.html`, included in `index.html` and `contact.html`: `NewsMediaOrganization` + `WebSite` (+ `AboutPage` on About). No email address in it, because Cloudflare email obfuscation may rewrite it. Keep its description in step with `SITE_SUMMARY`.
+- **Per-edition descriptions** — `edition_meta_description()` builds each digest's meta/OG/Twitter description from its non-Difficult headlines; `write_feed_xml()` puts the same kind of headline line in each feed item. Both leave out Difficult News headlines (that section is opt-in on the page), using the `difficult_headlines` metadata field; editions before 2026-12-10 lack that field and may include one.
+- **About page** has a *Who It's For* section using the words people actually search with (stressed by the news, one neutral summary, free, no ads, no account) and states the never-name-perpetrators policy as a site-wide rule.
+
+Off-site, done by hand (see the PR for the checklist): Bing Webmaster Tools and Google Search Console with the sitemap submitted, Cloudflare Crawler Hints (IndexNow), Cloudflare AI Crawl Control set to allow search/AI-input crawlers, GitHub repo homepage/topics, and listings on AlternativeTo / Product Hunt / Show HN. An MCP server was considered and deferred: it needs a live server, and nothing can find it until Balm is indexed.
 
 `podcast.xml` is stale (last written May 2026, still pointing at the old `balmnews.github.io` URL) because audio has been off since. Templates no longer advertise it. Re-enabling audio must also fix its `<link>` to `balm.news`.
 

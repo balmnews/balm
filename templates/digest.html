@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Balm — {{ date_display }}{% if run_label %} {{ run_label }}{% endif %}</title>
-  <meta name="description" content="Balm news digest for {{ date_display }} — topical, anti-inflammatory news.">
+  <title>Balm news digest — {{ date_display }}{% if run_label %} {{ run_label }}{% endif %}</title>
+  <meta name="description" content="{{ meta_description }}">
   <meta name="theme-color" content="#6b82a8">
   <link rel="canonical" href="https://balm.news/{{ date_str }}-{{ run }}.html">
   <meta property="og:site_name" content="Balm">
   <meta property="og:title" content="Balm — {{ date_display }}{% if run_label %} {{ run_label }} Edition{% endif %}">
-  <meta property="og:description" content="The day's news, stripped of inflammatory language and emotional framing.">
+  <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://balm.news/{{ date_str }}-{{ run }}.html">
   <meta property="og:image" content="https://balm.news/og-image.png">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Balm — topical, anti-inflammatory news">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Balm — {{ date_display }}{% if run_label %} {{ run_label }} Edition{% endif %}">
-  <meta name="twitter:description" content="The day's news, stripped of inflammatory language and emotional framing.">
+  <meta name="twitter:description" content="{{ meta_description }}">
   <meta name="twitter:image" content="https://balm.news/og-image.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/png" href="/icons/icon-32.png">
@@ -531,7 +531,7 @@
       </div>
       <p class="masthead-tagline">Topical, anti-inflammatory news</p>
       <p class="masthead-dateline">{{ date_display }}{% if run_label %} &middot; {{ run_label }} Edition{% endif %}</p>
-      <p class="masthead-description">Balm rewrites the day's news to strip out inflammatory language, clickbait, and emotional framing &mdash; leaving just what happened. <a href="/contact.html">About Balm</a>.</p>
+      <p class="masthead-description">Balm is a calm, nonpartisan news digest, published twice daily. It rewrites coverage from about twenty outlets across the political spectrum to strip out inflammatory language, clickbait, and emotional framing &mdash; leaving just what happened. <a href="/contact.html">About Balm</a>.</p>
     </header>
 
     <!-- Audio player -->
