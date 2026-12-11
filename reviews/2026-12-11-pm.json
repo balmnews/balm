@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 11,
+    "visible_count": 10,
+    "difficult_count": 1,
+    "top_story_count": 2,
+    "top_story_cap": 2,
+    "single_outlet_count": 6,
+    "long_briefs": {
+      "story_1": 45,
+      "story_6": 50,
+      "story_7": 53,
+      "story_8": 43
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "ECONOMY",
+      "TECHNOLOGY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_0",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "Story_0 is left open in the regular Geopolitics section and as a Top Story, yet it describes a mass-casualty attack on civilians (25 killed on buses) and a targeted assassination (4 killed including a senior general) — events directly comparable to the collapsed Milwaukee shooting (story_10); the mass-casualty violence itself belongs in the Difficult News section, with any diplomatic or policy response remaining open."
+    },
+    {
+      "story_id": "story_0",
+      "check": "loaded_language",
+      "severity": "medium",
+      "note": "'Double tap' (quoted but foregrounded), 'deliberate,' and 'targeted assassination' are alarm/loaded framings that remain in the brief and full summary of an open story."
+    },
+    {
+      "story_id": "story_0",
+      "check": "top_story_reason",
+      "severity": "medium",
+      "note": "The Top Story reason ('Deadly Russian strikes on civilian buses and a high-profile Kyiv assassination mark a significant escalation') largely restates the headline's injury and death details rather than explaining the broader editorial significance independently."
+    },
+    {
+      "story_id": "story_6",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The final sentence ('The ruling is a significant legal check on efforts to use military administrative powers against civilian political figures') overstates the ruling's settled importance; it is a 2-1 appeals court decision that may yet be appealed, and the reported facts do not establish its broader significance as stated."
+    },
+    {
+      "story_id": "story_7",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The closing sentence attributing 'significant implications for the institution's independence, monetary policy credibility, and the administration's relationship with financial markets' goes beyond what the reported facts — a governor declining to attend a hearing — directly establish."
+    }
+  ]
+}
