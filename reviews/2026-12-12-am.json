@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-12",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 2,
+    "top_story_cap": 3,
+    "single_outlet_count": 11,
+    "long_briefs": {
+      "story_8": 54,
+      "story_11": 43,
+      "story_14": 51,
+      "story_15": 52
+    },
+    "single_story_categories": []
+  },
+  "findings": [
+    {
+      "story_id": "story_1",
+      "check": "loaded_language",
+      "severity": "medium",
+      "note": "The full summary includes a vivid detail about a Ukrainian lawmaker seeking shelter in a bunker during explosions — this colour reporting introduces alarm language that goes beyond the diplomatic ceasefire story and is not necessary for the news value being conveyed."
+    },
+    {
+      "story_id": "story_6",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "This story is a violent crime (a killing) placed in the open DOMESTIC POLICY section; comparable individual violent crimes (story_14, story_15) are correctly collapsed in DIFFICULT NEWS, making this placement inconsistent with Balm's standards."
+    },
+    {
+      "story_id": "story_6",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with a death and sentencing detail ('Life Sentence,' 'CEO Killing') rather than foregrounding the broader legal or policy angle, which does not fit Balm's calm framing standard."
+    },
+    {
+      "story_id": "story_12",
+      "check": "loaded_language",
+      "severity": "medium",
+      "note": "The headline and brief quote 'Slipping Beyond Our Control,' which is alarm language drawn from a source; Balm's standards require neutral framing regardless of what a subject said."
+    },
+    {
+      "story_id": "story_10",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The claim that European reassessment of Nvidia 'has been described as a turning point' in continent-wide technology strategy is an interpretive assertion not established by the reported facts in the brief."
+    },
+    {
+      "story_id": "story_14",
+      "check": "category_fit",
+      "severity": "low",
+      "note": "The story's primary news value as framed is the nationwide protests and the juvenile-justice policy debate, which could warrant open placement; however, the underlying event is a violent killing correctly kept collapsed — the story should either be restructured to lead with the policy angle and placed openly, or kept collapsed as a violent crime story, rather than mixing both framings inside DIFFICULT NEWS."
+    }
+  ]
+}
