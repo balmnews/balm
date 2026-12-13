@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-13",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 14,
+    "difficult_count": 2,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 10,
+    "long_briefs": {
+      "story_1": 45,
+      "story_3": 46,
+      "story_4": 41,
+      "story_9": 50,
+      "story_15": 46
+    },
+    "single_story_categories": []
+  },
+  "findings": [
+    {
+      "story_id": "story_3",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "The final paragraph describes a baby delivered after both parents were killed in an airstrike and left in critical condition — a mass-casualty/violent tragedy detail — reported openly, while comparable distressing events (story_14, story_15) are collapsed in the Difficult News section."
+    },
+    {
+      "story_id": "story_3",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with 'Turn Violent' as the primary hook; the story covers a broader political transition moment in Israel, making violence the frame rather than the political context."
+    },
+    {
+      "story_id": "story_9",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "The story is in the open section but centers on a fatal violent crime (the subway killing of Jacky Liang); the killing itself drives the entire story, and comparable violent-crime events are collapsed in Difficult News — only the policy/protest response should appear openly."
+    },
+    {
+      "story_id": "story_9",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The reason restates headline details ('spanning over 100 cities,' 'direct presidential diplomatic involvement') without adding independent justification for top-story placement."
+    },
+    {
+      "story_id": "story_13",
+      "check": "headline_framing",
+      "severity": "low",
+      "note": "Headline leads with 'Rising Number of Wilderness Rescues' — an injury/emergency detail — when the story is primarily about AI chatbot reliability and safety guidance for hikers."
+    },
+    {
+      "story_id": "story_15",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "'Mosque Attack' in the headline is acceptable factual labeling, but the brief uses 'opened fire' and describes perpetrator method in detail; however the full summary names the attacker's age and origin city, constituting perpetrator detail that Balm's standards say should be omitted."
+    }
+  ]
+}
