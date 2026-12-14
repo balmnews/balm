@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-14",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 8,
+    "long_briefs": {
+      "story_0": 46,
+      "story_3": 41,
+      "story_9": 44,
+      "story_15": 42
+    },
+    "single_story_categories": [
+      "ECONOMY",
+      "NATURAL EVENTS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_12",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "A mass-casualty natural disaster (61 dead, thousands displaced) is left open in the regular NATURAL EVENTS section while comparable or lesser mass-casualty events (story_13: 14 dead, 1,700+ injured; story_14: shooting) are collapsed in DIFFICULT NEWS; the earthquake story should be collapsed."
+    },
+    {
+      "story_id": "story_12",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with a death count and structural destruction detail rather than framing the story around the humanitarian or relief response."
+    },
+    {
+      "story_id": "story_15",
+      "check": "thin_tragedy",
+      "severity": "high",
+      "note": "The story is primarily an account of one individual's violent death with personal biographical details; the systemic angle (off-duty federal officer use of force) is noted only briefly and does not constitute the genuine primary news value, making this an individual tragedy with a thin policy rationale."
+    },
+    {
+      "story_id": "story_15",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "A story about an individual violent killing is placed in DIFFICULT NEWS alongside mass-casualty events, but Balm's standards say individual tragedies belong there only when systemic relevance is the genuine primary news value, which is not clearly established here; however, if it is to remain, it is correctly collapsed — the inconsistency is that story_12 (mass casualties) is not."
+    },
+    {
+      "story_id": "story_14",
+      "check": "unsupported_significance",
+      "severity": "medium",
+      "note": "The sentence 'The connection between the British political document and the attack raises questions about how domestic policy content in one country can be appropriated to justify violence elsewhere' overstates a causal implication not established by the reported facts."
+    },
+    {
+      "story_id": "story_1",
+      "check": "other",
+      "severity": "low",
+      "note": "Andy Burnham is identified as British Prime Minister in story_0, but Burnham is the Mayor of Greater Manchester, not a Prime Minister; this appears to be a factual error carried through the edition."
+    },
+    {
+      "story_id": "story_7",
+      "check": "category_fit",
+      "severity": "low",
+      "note": "A story about Catholic Church appointments by the Pope is placed in DOMESTIC POLICY, but it is an international religious institution story with only incidental U.S. relevance; it does not primarily describe U.S. domestic policy."
+    },
+    {
+      "story_id": "story_3",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "Describing the Trump-Xi dinner as 'the most significant direct engagement between the two leaders in recent months' is an evaluative claim not supported by any cited evidence in the brief or full text."
+    }
+  ]
+}
