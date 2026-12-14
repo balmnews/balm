@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-14",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 15,
+    "visible_count": 14,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 6,
+    "long_briefs": {
+      "story_0": 42
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "SCIENCE & HEALTH"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_12",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "A mass-casualty natural disaster (61 dead, dozens trapped) is placed in the open NATURAL EVENTS section while a comparable mass-casualty industrial event (story_14, unconfirmed deaths, 50+ trapped) is correctly collapsed; the earthquake story should be in DIFFICULT NEWS or the collapsed story should be opened."
+    },
+    {
+      "story_id": "story_13",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "A large-scale industrial explosion destroying 2,000+ buildings with evacuations is left open in NATURAL EVENTS while a comparable large-scale industrial tragedy (story_14) is collapsed in DIFFICULT NEWS, creating an inconsistency in what distressing events readers must opt into."
+    },
+    {
+      "story_id": "story_13",
+      "check": "category_fit",
+      "severity": "low",
+      "note": "An industrial factory explosion is placed in NATURAL EVENTS, but it is not a natural event."
+    },
+    {
+      "story_id": "story_9",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "The story leads with an individual death (a named 17-year-old) and is placed open in SCIENCE & HEALTH; under Balm's standards, mass-casualty events belong in DIFFICULT NEWS, and while this is primarily a public-health policy story, the prominent individual death detail and the cumulative death toll of 17 may warrant the collapsed section."
+    },
+    {
+      "story_id": "story_9",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with a death toll and a specific individual death rather than the public health or policy angle, which is the story's broader news value."
+    },
+    {
+      "story_id": "story_0",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The reason largely restates the headline's content without adding meaningful context for why this edition's combination of events rises to top-story level."
+    },
+    {
+      "story_id": "story_5",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The claim that declining enrollment 'can affect both coverage access and premium markets' for 'tens of millions' is a generalisation not supported by specific facts reported in the story."
+    },
+    {
+      "story_id": "story_0",
+      "check": "other",
+      "severity": "low",
+      "note": "Andy Burnham is described as 'UK Prime Minister,' but as of the edition's knowledge base Burnham is Mayor of Greater Manchester, not Prime Minister; this appears to be a factual error."
+    }
+  ]
+}
