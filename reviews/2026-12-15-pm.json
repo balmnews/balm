@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 14,
+    "difficult_count": 2,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 10,
+    "long_briefs": {
+      "story_1": 48,
+      "story_5": 47,
+      "story_10": 41,
+      "story_11": 48,
+      "story_14": 50
+    },
+    "single_story_categories": [
+      "ECONOMY",
+      "SCIENCE & HEALTH"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_1",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' and 'BBC News' as sources within the story text itself, not just in the Source links line."
+    },
+    {
+      "story_id": "story_8",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' as the source of the reporting within the story text."
+    },
+    {
+      "story_id": "story_4",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The brief and full summary describe the operative as 'linked to the deadly 2019 Manbij bombing'; 'deadly' is a loaded qualifier that could be omitted in favour of a neutral description."
+    },
+    {
+      "story_id": "story_14",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "This story is collapsed as difficult news, but its primary news value is the criminal charge filed against a federal agent and the release of official video footage — policy and accountability developments — which under Balm's standards belong in regular sections; the violent incidents themselves are background context."
+    },
+    {
+      "story_id": "story_13",
+      "check": "unsupported_significance",
+      "severity": "medium",
+      "note": "The brief states Clark said 'the so-called AI singularity…has begun' and the full summary calls this 'significant,' but Clark provided no technical benchmark and the claim rests solely on his assertion, making the framing of significance unsupported by the reported facts."
+    },
+    {
+      "story_id": "story_10",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The sentence 'The 2032 deadline is now close enough that delay significantly narrows the available options' presents an editorial judgment as fact without citing a source or analysis to support it."
+    }
+  ]
+}
