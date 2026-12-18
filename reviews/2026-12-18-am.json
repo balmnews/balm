@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-18",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 11,
+    "long_briefs": {
+      "story_3": 48,
+      "story_4": 41,
+      "story_6": 42,
+      "story_12": 44,
+      "story_13": 41
+    },
+    "single_story_categories": []
+  },
+  "findings": [
+    {
+      "story_id": "story_6",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'The New York Times' as the source of the investigation within the story text itself ('An investigation by The New York Times found…'), which is an in-text outlet attribution rather than a source link."
+    },
+    {
+      "story_id": "story_15",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "This story is about a civilian heroism award, not the mass shooting itself, and is a policy/recognition story; collapsing it in DIFFICULT NEWS while comparable award or response stories appear in regular sections is inconsistent — or conversely, if the shooting detail is the primary draw, the story's significance rests on the underlying tragedy with a thin award rationale."
+    },
+    {
+      "story_id": "story_14",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "A sentencing proceeding is a legal/policy-response story (the judicial outcome of a crime), comparable to how war-related policy responses belong in regular sections per Balm's standards; collapsing it alongside the mass-casualty event stories may be inconsistent with that principle."
+    },
+    {
+      "story_id": "story_5",
+      "check": "headline_framing",
+      "severity": "low",
+      "note": "The headline leads with 'Death Row Inmate' and references a killing, foregrounding the violent detail when the story's primary news value is the sentencing outcome and its relevance to capital punishment debates."
+    },
+    {
+      "story_id": "story_3",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The reason restates headline content ('the first successful veto override') rather than adding distinct context about why this edition's readers should prioritise it."
+    }
+  ]
+}
