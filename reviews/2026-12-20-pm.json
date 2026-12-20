@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-20",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 14,
+    "difficult_count": 2,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 9,
+    "long_briefs": {
+      "story_1": 43,
+      "story_2": 46
+    },
+    "single_story_categories": [
+      "TECHNOLOGY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_0",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with 'Injuring 43 Officers,' a violent detail, when the story is primarily about Israeli political unrest and the new government's response to protests."
+    },
+    {
+      "story_id": "story_0",
+      "check": "difficult_news_consistency",
+      "severity": "low",
+      "note": "The brief and full summary note 43 officers injured and widespread arrests in violent clashes; story_2 similarly notes two people killed at a rally yet both are open — however, story_2's shooting is arguably secondary to the policy story, so the more notable issue is story_0's violent protest detail being left open while story_15's mass execution (less directly relevant to ongoing policy) is collapsed."
+    },
+    {
+      "story_id": "story_1",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "'Put the bridge at the bottom of the Black Sea' is a direct quote included without attribution tag in the full summary, and the brief notes 'Russian-linked incidents across Europe' attributed inline to the Guardian by name, which is an outlet attribution in story text rather than only in the source links line."
+    },
+    {
+      "story_id": "story_1",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the Guardian' in story text ('what the Guardian described as a broader pattern'), which violates the rule against attributing stories to a named outlet in the text."
+    },
+    {
+      "story_id": "story_2",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with 'Deadly Shooting' when the primary news value is the large Hezbollah rally and the escalating disarmament standoff with the Lebanese state."
+    },
+    {
+      "story_id": "story_4",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The claim that papal endorsement 'adds a significant symbolic weight to both efforts' is an evaluative assertion not supported by any reported facts in the brief or full summary."
+    },
+    {
+      "story_id": "story_8",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason restates the headline almost verbatim ('Breaking a 65-year streak of uninterrupted defense bill passage') before adding the pay-raise consequence, which is marginally acceptable but the first clause is a direct restatement."
+    },
+    {
+      "story_id": "story_14",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "Story_14 is collapsed but its framing emphasizes the policy/safety angle (prior warnings, enforcement questions) as the 'genuine primary news value,' which under Balm's standards would qualify it for the regular sections as a policy-response story; collapsing a policy-response story conflicts with the stated standard."
+    }
+  ]
+}
