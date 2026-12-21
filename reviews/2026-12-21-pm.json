@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-21",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 15,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 11,
+    "long_briefs": {
+      "story_0": 41,
+      "story_8": 43,
+      "story_13": 43,
+      "story_14": 46,
+      "story_15": 43
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "ECONOMY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_3",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "The death of four infants from cold in Gaza is a mass-casualty/tragedy story left open in GEOPOLITICS, while the comparable Buffalo shooting conviction is correctly collapsed; the infant deaths themselves are the distressing content, and the policy-pressure framing is thin enough that a comparable story (story_15) was collapsed."
+    },
+    {
+      "story_id": "story_3",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with 'Fourth Infant Dies from Cold in Gaza,' foregrounding the death detail rather than the humanitarian access or diplomatic story that follows."
+    },
+    {
+      "story_id": "story_6",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The brief and full summary both implicitly identify the source as 'A New York Times analysis,' naming the outlet in the story text rather than only in the Source links line."
+    },
+    {
+      "story_id": "story_15",
+      "check": "difficult_news_consistency",
+      "severity": "low",
+      "note": "The penalty-phase proceedings and federal hate-crime statute debate are policy-response elements that arguably belong in a regular section, but the story is correctly collapsed overall given the mass-casualty event is its core subject; no clear violation, flagged for review only."
+    },
+    {
+      "story_id": "story_5",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "'Any ambiguity in U.S. policy toward Taiwan's distinct status has implications for defense commitments' overstates what a single off-the-cuff presidential remark establishes about actual policy ambiguity."
+    }
+  ]
+}
