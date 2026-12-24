@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-24",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 15,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 11,
+    "long_briefs": {
+      "story_0": 43,
+      "story_3": 42,
+      "story_7": 43,
+      "story_10": 50
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "ECONOMY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_0",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names The New York Times in the text ('The New York Times reported that the truce brought a respite...'), which is an in-text outlet attribution rather than a source link."
+    },
+    {
+      "story_id": "story_4",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names NBC News in the text ('President Trump told NBC News he intends to sign...'), which is an in-text outlet attribution rather than a source link."
+    },
+    {
+      "story_id": "story_13",
+      "check": "headline_framing",
+      "severity": "low",
+      "note": "The headline leads with the death detail ('One Died') appended to what is primarily a successful rescue story, foregrounding the fatality rather than the broader event."
+    },
+    {
+      "story_id": "story_9",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The phrase 'sometimes dangerously' in the brief is alarm language that goes beyond neutral factual description."
+    }
+  ]
+}
