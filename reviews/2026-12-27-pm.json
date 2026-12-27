@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-27",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 14,
+    "difficult_count": 2,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 6,
+    "long_briefs": {
+      "story_5": 41,
+      "story_10": 43,
+      "story_12": 48
+    },
+    "single_story_categories": [
+      "ECONOMY",
+      "TECHNOLOGY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_1",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with a killing ('Israel Kills Hezbollah Military Chief') when the story's primary news value is the broader escalation in Israeli military posture under a new government."
+    },
+    {
+      "story_id": "story_4",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with a death toll ('Killing at Least 12') when the story centers on the diplomatic significance of Russia resuming strikes immediately after a ceasefire expired."
+    },
+    {
+      "story_id": "story_4",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "Story_4 is open in the main feed with a specific death toll ('killing at least 12'), while story_14 (21 deaths in a stadium crush) is collapsed; the mass-casualty element of story_4 is comparable to collapsed stories, even if its ceasefire-diplomacy angle has policy relevance."
+    },
+    {
+      "story_id": "story_6",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The brief states 83.7% of the vote 'according to preliminary polling data,' but a figure that precise from polling data is unusual; this likely means preliminary election results, making 'polling data' a potential factual inaccuracy."
+    },
+    {
+      "story_id": "story_1",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason largely restates the headline ('Israel's most significant military strike against Hezbollah under its new government signals a potential escalation') without adding meaningful context beyond what the headline already conveys."
+    },
+    {
+      "story_id": "story_12",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The brief uses 'catastrophic flooding' and the full summary says 'catastrophic flash flooding,' which is alarm language; 'severe' or 'major' would be more neutral."
+    },
+    {
+      "story_id": "story_15",
+      "check": "difficult_news_consistency",
+      "severity": "low",
+      "note": "Story_15 is appropriately collapsed, but its full summary argues systemic relevance (global public health, US aid debates), suggesting it could qualify for the main feed under Balm's policy-response logic; placement is defensible but borderline."
+    }
+  ]
+}
