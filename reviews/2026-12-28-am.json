@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-28",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 10,
+    "long_briefs": {
+      "story_0": 43,
+      "story_2": 45,
+      "story_10": 42,
+      "story_13": 41
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "ECONOMY",
+      "NATURAL EVENTS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_0",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names The New York Times ('Trump confirmed to The New York Times') and Fox News ('Trump told a Fox News correspondent') as outlets in the story text, not just in the Source links attribution list."
+    },
+    {
+      "story_id": "story_0",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The reason ('dramatic escalation with major implications for international law, regional stability, and U.S. foreign policy') largely restates and amplifies the headline without adding concrete grounding beyond what the headline already conveys."
+    },
+    {
+      "story_id": "story_3",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "Story_3 is left open in Geopolitics and reports four people killed and twelve wounded in Russian strikes, while story_15 — a comparable account of civilian deaths in U.S. strikes on Iran — is collapsed into Difficult News; the same standard should apply to both."
+    },
+    {
+      "story_id": "story_3",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with 'Strikes…killed four people and wounded 12' — injury and death details — when the broader story also covers energy infrastructure targeting and Ukraine's new ballistic missile deployment."
+    },
+    {
+      "story_id": "story_4",
+      "check": "headline_framing",
+      "severity": "low",
+      "note": "The headline 'Israel Strikes Senior Hezbollah Commander Near Beirut' foregrounds the violent action rather than the broader story, which is substantially about the new Eisenkot government's simultaneous handling of domestic protests and regional military posture."
+    },
+    {
+      "story_id": "story_5",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "The brief and full text of story_5 report violence in Bangladesh that left at least one person dead and 20 injured, yet the story sits open in Geopolitics rather than in Difficult News, inconsistent with the standard applied to mass-casualty or violent-crime content."
+    },
+    {
+      "story_id": "story_13",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "An ongoing Ebola outbreak with 14,000 confirmed cases is a large-scale tragedy and sits open in Science & Health, while comparable mass-casualty events are collapsed into Difficult News."
+    },
+    {
+      "story_id": "story_15",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "This is primarily an investigative policy/accountability story about official response to civilian harm during U.S. military strikes — a policy-response story — and per Balm's standards should appear in a regular section (e.g., Geopolitics) rather than collapsed in Difficult News."
+    },
+    {
+      "story_id": "story_6",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "'Every dollar spent on interest payments is a dollar unavailable for discretionary programs, defense, or deficit reduction' presents a debated framing as straightforward fact; the story itself notes there is significant disagreement about urgency and responses."
+    }
+  ]
+}
