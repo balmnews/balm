@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-30",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 15,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 11,
+    "long_briefs": {
+      "story_0": 47,
+      "story_1": 47,
+      "story_6": 52,
+      "story_7": 43,
+      "story_10": 45,
+      "story_11": 45,
+      "story_13": 46,
+      "story_14": 44
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "ECONOMY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_2",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "Story_2 covers Russian strikes on Ukrainian cities causing casualties and power cuts as a standalone open story, while story_15 (a mass-casualty attack) is collapsed; the strikes content is already summarized inside story_1, making story_2 a redundant open story about a violent attack that arguably belongs collapsed or merged."
+    },
+    {
+      "story_id": "story_10",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' in the body text ('Internal documents reviewed by the New York Times show…'), which is a named outlet cited within the story text rather than only in the Source links line."
+    },
+    {
+      "story_id": "story_11",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' in the body text ('after the New York Times obtained and reported on a recording…'), attributing the story to a named outlet within the narrative text."
+    },
+    {
+      "story_id": "story_14",
+      "check": "headline_framing",
+      "severity": "low",
+      "note": "The headline leads with a death toll detail ('at least 108 killed in Ecuador') when the story's primary news value is the broader climate and El Niño trend, not the specific casualty figure."
+    },
+    {
+      "story_id": "story_7",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The phrase 'far exceeding' in the brief is subtly editorializing in favor of the analysis's framing rather than neutrally presenting the comparison between two sets of estimates."
+    },
+    {
+      "story_id": "story_4",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The brief and full summary state this is 'the first time since 1962' and 'without modern precedent,' but the single PBS NewsHour source is not independently verified, and the claim of unprecedented institutional uncertainty is asserted without corroboration."
+    }
+  ]
+}
