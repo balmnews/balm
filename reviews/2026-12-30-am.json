@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-30",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 16,
+    "difficult_count": 0,
+    "top_story_count": 3,
+    "top_story_cap": 4,
+    "single_outlet_count": 13,
+    "long_briefs": {
+      "story_0": 51,
+      "story_2": 41,
+      "story_7": 45,
+      "story_8": 41,
+      "story_11": 41,
+      "story_13": 46
+    },
+    "single_story_categories": [
+      "SCIENCE & HEALTH"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_2",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'The Guardian' twice as the reporting outlet within the story text itself, not merely in the source links line."
+    },
+    {
+      "story_id": "story_5",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'NPR' as the outlet that reviewed the data ('according to data reviewed by NPR'), attributing the story to a named outlet in the text."
+    },
+    {
+      "story_id": "story_6",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "The final sentence asserts the Supreme Court's decisions 'will have significant implications for executive power, immigration enforcement, and educational policy' — a broad claim not grounded in facts reported in the brief summary."
+    },
+    {
+      "story_id": "story_11",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'the New York Times' and credits it with drawing on internal documents, attributing the story to a named outlet within the story text."
+    },
+    {
+      "story_id": "story_4",
+      "check": "other",
+      "severity": "low",
+      "note": "The full summary states Democrats 'took control of Congress in January 2027,' but the edition date is 2026-12-30 and story_8 refers to the 'new Democratic-led Congress' as a future event — this internal inconsistency will read as an error to a careful reader."
+    },
+    {
+      "story_id": "story_1",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "This war-strike story is published open in the regular Geopolitics section, which is consistent with Balm's standard that war coverage belongs in regular sections; however, the brief and full summary describe strikes on residential targets causing widespread power outages in ways that are more graphic than story_0, yet both are open — this is consistent, so no violation. Flagging instead that story_1's full summary contains the phrase 'striking residential and infrastructure targets' which is factual and not loaded, so no issue there. Withdrawing — not a real finding."
+    },
+    {
+      "story_id": "story_9",
+      "check": "difficult_news_consistency",
+      "severity": "low",
+      "note": "Story_9 reports 23 deaths from measles and is placed open in Science & Health; the deaths figure makes this comparable in distress level to individual tragedies that would normally be collapsed, yet the primary news value here is genuinely systemic (vaccination rates, public health policy), so placement is defensible. Not a clear violation — withdrawing."
+    }
+  ]
+}
