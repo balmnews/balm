@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-31",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 18,
+    "visible_count": 17,
+    "difficult_count": 1,
+    "top_story_count": 3,
+    "top_story_cap": 4,
+    "single_outlet_count": 12,
+    "long_briefs": {
+      "story_0": 41,
+      "story_11": 46,
+      "story_12": 41,
+      "story_15": 45
+    },
+    "single_story_categories": [
+      "DIFFICULT NEWS",
+      "TECHNOLOGY"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_3",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with the killing of top Iranian leadership ('killed Top Leadership') when the story is primarily about how Iran's government reorganized and responded through a contingency plan."
+    },
+    {
+      "story_id": "story_1",
+      "check": "category_fit",
+      "severity": "medium",
+      "note": "Story_1 covers the same Cuba strikes situation as story_0 and belongs in GEOPOLITICS, but it largely duplicates story_0 and reads as a follow-on update rather than a distinct story; more importantly, the dissident detention detail ('Cuban authorities detained dissidents') is a mass-casualty-adjacent violent/repressive event that arguably warrants consistent treatment, though the larger issue is the near-total content overlap with story_0 creating editorial redundancy rather than a clear category error."
+    },
+    {
+      "story_id": "story_16",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "Story_16 is left open in NATURAL EVENTS and reports at least 200 deaths (108 in Ecuador, 73 in Peru, 19 in Bolivia, plus displacement in Argentina), which is a large-scale tragedy comparable to the collapsed avalanche story; it should be in the DIFFICULT NEWS section or the avalanche should be left open."
+    },
+    {
+      "story_id": "story_0",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names Bloomberg as a source ('according to reports citing Bloomberg'), which is an outlet attribution in the story text rather than the Source links line."
+    },
+    {
+      "story_id": "story_1",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names Bloomberg as a source ('according to Bloomberg'), which is an outlet attribution in the story text rather than the Source links line."
+    },
+    {
+      "story_id": "story_14",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The word 'Hackers' in the headline and 'attack' are mildly alarm-coded; 'cyberattack' and 'hackers' set an agitated tone that could be softened to 'unauthorized access' or 'security breach.'"
+    },
+    {
+      "story_id": "story_7",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The phrase 'difficult condition' in the full summary leans toward editorial alarm framing; a neutral factual description of the data would be more consistent with Balm's standards."
+    }
+  ]
+}
