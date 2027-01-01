@@ -1,0 +1,60 @@
+{
+  "date": "2027-01-01",
+  "run": "pm",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 16,
+    "visible_count": 13,
+    "difficult_count": 3,
+    "top_story_count": 3,
+    "top_story_cap": 3,
+    "single_outlet_count": 9,
+    "long_briefs": {
+      "story_0": 43,
+      "story_1": 45,
+      "story_3": 45,
+      "story_6": 50,
+      "story_7": 43,
+      "story_10": 43,
+      "story_12": 52,
+      "story_13": 49,
+      "story_14": 46
+    },
+    "single_story_categories": [
+      "ECONOMY",
+      "NATURAL EVENTS"
+    ]
+  },
+  "findings": [
+    {
+      "story_id": "story_0",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'PBS News' as the source of declassified intelligence obtained by that outlet, which is an in-text outlet attribution rather than a source link."
+    },
+    {
+      "story_id": "story_3",
+      "check": "category_fit",
+      "severity": "medium",
+      "note": "Story_3 covers the same Iran diplomatic developments as story_1 and is a near-duplicate; beyond that, it adds no domestic policy angle and sits in Geopolitics, but more importantly it substantially overlaps with story_1 to the point of redundancy, which a reader would take as an editorial error."
+    },
+    {
+      "story_id": "story_7",
+      "check": "unsupported_significance",
+      "severity": "medium",
+      "note": "The final sentence ('The pattern of multiple states declaring similar emergencies within a short timeframe suggests a coordinated or widespread threat landscape') draws a causal inference — a coordinated or widespread threat — that the reported facts (five states acting independently) do not establish."
+    },
+    {
+      "story_id": "story_15",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "Story_15 (a violent/accidental explosion injuring eight people) is collapsed in Difficult News, yet story_12 (a natural disaster causing flooding, a tornado, and widespread damage affecting millions) is left open in Natural Events; both are mass-impact distressing events and the treatment is inconsistent — if anything, story_12 is the larger-scale event and should be evaluated for collapse, or story_15 reconsidered for inclusion given its thin systemic relevance."
+    },
+    {
+      "story_id": "story_15",
+      "check": "thin_tragedy",
+      "severity": "high",
+      "note": "The truck explosion injuring eight people, described as apparently accidental, is an individual urban incident with no systemic policy rationale stated; its inclusion in the edition is not justified by the standards requiring systemic relevance as the genuine primary news value."
+    }
+  ]
+}
