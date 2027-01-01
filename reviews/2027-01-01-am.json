@@ -1,0 +1,72 @@
+{
+  "date": "2027-01-01",
+  "run": "am",
+  "model": "claude-sonnet-4-6",
+  "stats": {
+    "story_count": 19,
+    "visible_count": 16,
+    "difficult_count": 3,
+    "top_story_count": 4,
+    "top_story_cap": 4,
+    "single_outlet_count": 11,
+    "long_briefs": {
+      "story_1": 43,
+      "story_7": 43,
+      "story_8": 43,
+      "story_10": 41,
+      "story_12": 44,
+      "story_16": 42
+    },
+    "single_story_categories": []
+  },
+  "findings": [
+    {
+      "story_id": "story_9",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "The story leads with a policy/legislative response (the ROTOR Act signing) to a mass-casualty event, which belongs in a regular section, but the full summary's framing closely dwells on the crash and its 67 deaths; however, the primary news value is the legislation, so placement in Domestic Policy is defensible — but compare story_17 (Houthi attacks on a capital city) which is collapsed, while story_1 (US strikes on Cuba, diplomatic rupture) is open: both involve mass-casualty military strikes, yet only one is collapsed."
+    },
+    {
+      "story_id": "story_1",
+      "check": "difficult_news_consistency",
+      "severity": "high",
+      "note": "Story_1 covers an active US military strike on Cuba — a mass-casualty, large-scale violent event — left open in the regular section, while comparable mass-casualty strike events (story_17, story_18) are correctly collapsed in Difficult News."
+    },
+    {
+      "story_id": "story_2",
+      "check": "difficult_news_consistency",
+      "severity": "medium",
+      "note": "Story_2 is a direct continuation of the Cuba strike event (a mass-casualty military action) and is left open in regular Geopolitics, inconsistent with the collapsing of story_17 and story_18 for similar violent events."
+    },
+    {
+      "story_id": "story_9",
+      "check": "headline_framing",
+      "severity": "medium",
+      "note": "The headline leads with the fatal collision detail ('Following Fatal Washington DC Midair Collision') when the story is primarily about legislation signed into law."
+    },
+    {
+      "story_id": "story_7",
+      "check": "outlet_attribution",
+      "severity": "medium",
+      "note": "The full summary names 'SCOTUSblog' as a source within the story text ('SCOTUSblog's coverage also noted…'), which is an in-text outlet attribution rather than a Source links citation."
+    },
+    {
+      "story_id": "story_5",
+      "check": "unsupported_significance",
+      "severity": "low",
+      "note": "'Canada is the second-largest automotive sector in the world behind China' is a claim not supported by the reported facts in the source material and appears to be an editorial assertion without citation."
+    },
+    {
+      "story_id": "story_0",
+      "check": "loaded_language",
+      "severity": "low",
+      "note": "The phrase 'market participants reacted sharply' carries mild alarm framing; 'reacted' alone or a neutral descriptor would be more in keeping with Balm's calm standard."
+    },
+    {
+      "story_id": "story_7",
+      "check": "top_story_reason",
+      "severity": "low",
+      "note": "The Top Story reason substantially restates the headline rather than explaining independent significance beyond what the headline already conveys."
+    }
+  ]
+}
